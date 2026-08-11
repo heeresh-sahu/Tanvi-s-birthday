@@ -1,0 +1,3096 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+<title>Something From My Heart 💖</title>
+
+
+<style>
+
+/* =====================================================
+   RESET
+===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+}
+
+body {
+
+    font-family:
+        "Poppins",
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    background: #08000f;
+
+    color: white;
+
+    overflow: hidden;
+}
+
+button {
+    font-family: inherit;
+}
+
+
+/* =====================================================
+   MUSIC BUTTON
+===================================================== */
+
+.music-button {
+
+    position: fixed;
+
+    top: 20px;
+    left: 20px;
+
+    width: 48px;
+    height: 48px;
+
+    border:
+        1px solid
+        rgba(255,255,255,0.2);
+
+    border-radius: 50%;
+
+    background:
+        rgba(255,255,255,0.10);
+
+    backdrop-filter:
+        blur(12px);
+
+    color: white;
+
+    font-size: 20px;
+
+    cursor: pointer;
+
+    z-index: 999;
+
+    transition:
+        0.3s ease;
+}
+
+.music-button:hover {
+
+    transform:
+        scale(1.1);
+
+    background:
+        rgba(255,255,255,0.18);
+}
+
+.music-button.playing {
+
+    animation:
+        musicPulse 1.5s infinite;
+}
+
+@keyframes musicPulse {
+
+    0% {
+
+        box-shadow:
+            0 0 0 0
+            rgba(255,80,170,0.5);
+    }
+
+    70% {
+
+        box-shadow:
+            0 0 0 12px
+            rgba(255,80,170,0);
+    }
+
+    100% {
+
+        box-shadow:
+            0 0 0 0
+            rgba(255,80,170,0);
+    }
+}
+
+
+/* =====================================================
+   SCREEN SYSTEM
+===================================================== */
+
+.screen {
+
+    position: fixed;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+    min-height: 100vh;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    padding:
+        40px 25px;
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transform:
+        scale(1.06)
+        translateY(20px);
+
+    transition:
+        opacity 0.9s ease,
+        transform 0.9s
+        cubic-bezier(
+            0.22,
+            1,
+            0.36,
+            1
+        ),
+        visibility 0.9s;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    scroll-behavior: smooth;
+
+    -webkit-overflow-scrolling:
+        touch;
+}
+
+.screen.active {
+
+    opacity: 1;
+
+    visibility: visible;
+
+    transform:
+        scale(1)
+        translateY(0);
+}
+
+
+/* =====================================================
+   BACKGROUNDS
+===================================================== */
+
+
+/* PAGE 1 - WARMER / BRIGHTER */
+
+.screen1 {
+
+    background:
+        radial-gradient(
+            circle at 20% 20%,
+            #ff4fa3 0%,
+            transparent 25%
+        ),
+
+        radial-gradient(
+            circle at 80% 80%,
+            #7b2cff 0%,
+            transparent 25%
+        ),
+
+        linear-gradient(
+            135deg,
+            #090014,
+/*            #7a315b, */
+            #22002e
+);
+        );
+}
+
+
+/* PAGE 2 - FIRST BIRTHDAY WISH
+
+.screen2 {
+
+    background:
+        radial-gradient(
+            circle at 20% 20%,
+            rgba(255, 190, 220, 0.35),
+            transparent 32%
+        ),
+
+        radial-gradient(
+            circle at 80% 80%,
+            rgba(190, 170, 230, 0.28),
+            transparent 35%
+        ),
+
+        linear-gradient(
+            135deg,
+            #ead2df,
+            #d3c4df
+        );
+
+    color: #4a3040;
+}
+*/
+
+.screen2 {
+    background:
+        radial-gradient(circle at 50% 30%, #ff4f9a33, transparent 30%),
+        linear-gradient(135deg, #17001f, #42002f);
+}
+
+
+/* PAGE 3 - BRIGHTER ROMANTIC */
+
+.screen3 {
+
+    background:
+        radial-gradient(
+            circle at 50% 25%,
+            rgba(255, 130, 190, 0.30),
+            transparent 34%
+        ),
+
+        radial-gradient(
+            circle at 20% 80%,
+            rgba(255, 190, 210, 0.18),
+            transparent 30%
+        ),
+
+        linear-gradient(
+            135deg,
+            #32182f,
+            #51213f,
+            #3a1835
+        );
+
+    color: #fff5fb;
+}
+
+.screen3 h2 {
+
+    color: #fff4fa;
+}
+
+.screen3 .small {
+
+    color: #ffc0df;
+}
+
+.screen3 .feeling-card p {
+
+    color: #ffeaf5;
+}
+
+
+/* PAGE 4 - KEEPING YOUR ORIGINAL */
+
+.screen4 {
+
+    background:
+        radial-gradient(
+            circle at 20% 20%,
+            #ffd6ec,
+            transparent 35%
+        ),
+
+        radial-gradient(
+            circle at 80% 80%,
+            #d8c7ff,
+            transparent 35%
+        ),
+
+        linear-gradient(
+            135deg,
+            #fff0f8,
+            #f3eaff
+        );
+
+    color: #4a3040;
+}
+
+
+/* PAGE 5 - LIGHTER LETTER */
+
+.screen5 {
+
+    background:
+        radial-gradient(
+            circle at 50% 35%,
+            rgba(255, 100, 175, 0.22),
+            transparent 38%
+        ),
+
+        radial-gradient(
+            circle at 10% 85%,
+            rgba(220, 130, 190, 0.14),
+            transparent 30%
+        ),
+
+        linear-gradient(
+            135deg,
+            #241426,
+            #3a1b32,
+            #2b172b
+        );
+
+    align-items:
+        flex-start;
+}
+
+
+/* PAGE 6 - SOFTER + SCROLLABLE */
+
+.screen6 {
+
+    background:
+        radial-gradient(
+            circle at 20% 20%,
+            rgba(27, 209, 51, 0.22),
+            transparent 32%
+        ),
+
+        radial-gradient(
+            circle at 80% 80%,
+            rgba(255, 255, 255, 0.2),
+            transparent 32%
+        ),
+
+        linear-gradient(
+            135deg,
+            #ff47b2,
+            #e1cfe4,
+            #ffffff
+        );
+
+    color: #ec3faa;
+
+    align-items:
+        flex-start;
+
+    justify-content:
+        center;
+
+    overflow-y:
+        auto;
+
+    overflow-x:
+        hidden;
+
+    padding-top:
+        80px;
+
+    padding-bottom:
+        70px;
+}
+
+.screen6 .content {
+
+    padding-bottom:
+        30px;
+}
+
+.screen6 h1 {
+
+    color: #000000;
+
+    text-shadow:
+        0 2px 12px
+        rgba(255,255,255,0.45);
+}
+
+.screen6 .small {
+
+    color: #000000;
+}
+
+.screen6 .name {
+
+    color: #b04f82;
+}
+
+.screen6 .birthday-title {
+
+    background:
+        linear-gradient(
+            90deg,
+            #b44f82,
+            #7748a6,
+            #b44f82
+        );
+
+    -webkit-background-clip:
+        text;
+
+    -webkit-text-fill-color:
+        transparent;
+}
+
+.screen6 .second-birthday-text {
+
+    color: #503849;
+
+    line-height:
+        1.75;
+
+    margin-bottom:
+        10px;
+}
+
+.screen6 .second-birthday-text strong {
+
+    color: #a74478;
+}
+
+
+/* PAGE 7 - ORIGINAL */
+
+.screen7 {
+
+    background:
+        radial-gradient(
+            circle at 50% 45%,
+            #ff4fa355,
+            transparent 35%
+        ),
+
+        linear-gradient(
+            135deg,
+            #08000e,
+            #30002e
+        );
+}
+
+
+/* =====================================================
+   CONTENT
+===================================================== */
+
+.content {
+
+    width:
+        min(900px, 100%);
+
+    text-align: center;
+
+    position: relative;
+
+    z-index: 10;
+}
+
+.small {
+
+    color: #ffabd9;
+
+    letter-spacing: 4px;
+
+    font-size: 12px;
+
+    margin-bottom: 20px;
+}
+
+h1 {
+
+    font-size:
+        clamp(
+            42px,
+            8vw,
+            88px
+        );
+
+    line-height: 1.08;
+}
+
+h2 {
+
+    font-size:
+        clamp(
+            28px,
+            5vw,
+            52px
+        );
+
+    margin-bottom: 20px;
+}
+
+p {
+
+    color: #f5dceb;
+
+    line-height: 1.8;
+
+    font-size: 17px;
+}
+
+
+/* =====================================================
+   BUTTON
+===================================================== */
+
+.btn {
+
+    border: none;
+
+    padding:
+        14px 30px;
+
+    margin-top: 30px;
+
+    border-radius: 50px;
+
+    color: white;
+
+    background:
+        linear-gradient(
+            90deg,
+            #ff3f9e,
+            #b13cff
+        );
+
+    font-size: 16px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 10px 30px
+        rgba(255,63,158,0.3);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.btn:hover {
+
+    transform:
+        translateY(-4px)
+        scale(1.03);
+
+    box-shadow:
+        0 15px 35px
+        rgba(255,63,158,0.5);
+}
+
+
+/* =====================================================
+   OPENING PAGE
+===================================================== */
+
+.opening-heart {
+
+    font-size:
+        clamp(
+            55px,
+            10vw,
+            90px
+        );
+
+    margin-bottom: 20px;
+
+    animation:
+        heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+
+    0%,
+    100% {
+
+        transform:
+            scale(1);
+    }
+
+    50% {
+
+        transform:
+            scale(1.15);
+    }
+}
+
+.welcome-title {
+
+    margin-bottom: 25px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #ff72b6,
+            white,
+            #ff72b6
+        );
+
+    -webkit-background-clip:
+        text;
+
+    -webkit-text-fill-color:
+        transparent;
+
+    animation:
+        titleGlow 3s infinite;
+}
+
+.welcome-text {
+
+    max-width: 620px;
+
+    margin: auto;
+}
+
+@keyframes titleGlow {
+
+    0%,
+    100% {
+
+        filter:
+            drop-shadow(
+                0 0 5px
+                #ff4fa344
+            );
+    }
+
+    50% {
+
+        filter:
+            drop-shadow(
+                0 0 25px
+                #ff4fa388
+            );
+    }
+}
+
+
+/* =====================================================
+   FIRST BIRTHDAY PAGE
+===================================================== */
+
+/*
+.birthday-title {
+
+    background:
+        linear-gradient(
+            90deg,
+            #ff7bc1,
+            #b64cff,
+            #ff7bc1
+        );
+
+    -webkit-background-clip:
+        text;
+
+    -webkit-text-fill-color:
+        transparent;
+
+    animation:
+        titleGlow 2s infinite;
+}
+*/
+.name {
+
+    font-size:
+        clamp(
+            28px,
+            5vw,
+            48px
+        );
+
+    color: #d05b9d;
+
+    margin:
+        15px 0;
+
+    font-weight: 600;
+}
+
+.birthday-screen-text {
+
+    max-width: 650px;
+
+    margin:
+        10px auto;
+
+    color: #4a3040;
+
+    font-size: 17px;
+
+    line-height: 1.8;
+}
+
+
+/* =====================================================
+   CAKE
+===================================================== */
+
+.cake {
+
+    width: 150px;
+    height: 110px;
+
+    margin:
+        35px auto 20px;
+
+    position: relative;
+}
+
+.cake-body {
+
+    position: absolute;
+
+    bottom: 0;
+
+    width: 150px;
+    height: 75px;
+
+    border-radius: 12px;
+
+    background:
+        linear-gradient(
+            #ff8ac5,
+            #ff4f9e
+        );
+
+    box-shadow:
+        0 10px 30px
+        #ff4fa355;
+}
+
+.cake-top {
+
+    position: absolute;
+
+    width: 150px;
+    height: 30px;
+
+    background: #ffd5e9;
+
+    border-radius: 50%;
+
+    top: 0;
+
+    z-index: 2;
+}
+
+.candle {
+
+    position: absolute;
+
+    width: 10px;
+    height: 45px;
+
+    background: white;
+
+    top: -40px;
+    left: 70px;
+
+    z-index: 3;
+}
+
+.flame {
+
+    position: absolute;
+
+    width: 18px;
+    height: 25px;
+
+    background: #ffd166;
+
+    border-radius: 50%;
+
+    top: -25px;
+    left: -4px;
+
+    box-shadow:
+        0 0 20px #ffd166;
+
+    animation:
+        flicker 0.5s
+        infinite alternate;
+}
+
+@keyframes flicker {
+
+    from {
+
+        transform:
+            scale(0.9)
+            rotate(-3deg);
+    }
+
+    to {
+
+        transform:
+            scale(1.1)
+            rotate(3deg);
+    }
+}
+
+
+/* =====================================================
+   FEELING CARD
+===================================================== */
+
+.feeling-card {
+
+    max-width: 720px;
+
+    margin:
+        30px auto;
+
+    padding: 35px;
+
+    border-radius: 28px;
+
+    background:
+        rgba(255,255,255,0.06);
+
+    border:
+        1px solid
+        rgba(255,255,255,0.12);
+
+    backdrop-filter:
+        blur(15px);
+
+    box-shadow:
+        0 20px 60px
+        rgba(0,0,0,0.25);
+}
+
+.feeling-card p {
+
+    font-size: 18px;
+
+    line-height: 2;
+}
+
+
+/* =====================================================
+   GENUINE FEELINGS PAGE
+===================================================== */
+
+.truth {
+
+    max-width: 700px;
+
+    margin:
+        30px auto;
+
+    padding: 35px;
+
+    border-radius: 28px;
+
+    background:
+        rgba(255,255,255,0.65);
+
+    border:
+        1px solid
+        rgba(255,255,255,0.8);
+
+    backdrop-filter:
+        blur(15px);
+
+    box-shadow:
+        0 20px 60px
+        rgba(120,80,120,0.15);
+}
+
+.truth p {
+
+    font-size: 18px;
+
+    line-height: 2;
+
+    margin-bottom: 18px;
+
+    color: #4a3040;
+}
+
+.highlight {
+
+    color: #c04f91;
+
+    font-weight: 600;
+}
+
+
+/* =====================================================
+   LETTER PAGE
+===================================================== */
+
+.letter {
+
+    max-width: 720px;
+
+    margin:
+        30px auto;
+
+    padding: 35px;
+
+    background:
+        rgba(255,255,255,0.07);
+
+    border:
+        1px solid
+        rgba(255,255,255,0.12);
+
+    border-radius: 25px;
+
+    backdrop-filter:
+        blur(15px);
+
+    text-align: left;
+
+    min-height: 300px;
+
+    box-shadow:
+        0 20px 50px
+        rgba(0,0,0,0.3);
+}
+
+.letter p {
+
+    color: #ffeaf5;
+
+    font-size: 16px;
+
+    line-height: 1.85;
+}
+
+.final-line {
+
+    margin-top: 25px;
+
+    text-align: center;
+
+    font-size: 25px;
+
+    color: #ffb5dc;
+
+    opacity: 0;
+
+    transform:
+        translateY(15px);
+
+    transition:
+        opacity 1s ease,
+        transform 1s ease;
+}
+
+.final-line.show {
+
+    opacity: 1;
+
+    transform:
+        translateY(0);
+}
+
+
+/* =====================================================
+   SCROLL TO TOP BUTTON
+===================================================== */
+
+.scroll-top {
+
+    position: fixed;
+
+    right: 25px;
+    bottom: 25px;
+
+    width: 45px;
+    height: 45px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background:
+        rgba(255,255,255,0.18);
+
+    color: white;
+
+    font-size: 24px;
+
+    cursor: pointer;
+
+    backdrop-filter:
+        blur(10px);
+
+    box-shadow:
+        0 5px 20px
+        rgba(0,0,0,0.2);
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease;
+
+    z-index: 100;
+}
+
+.scroll-top:hover {
+
+    transform:
+        translateY(-4px)
+        scale(1.08);
+
+    background:
+        rgba(255,255,255,0.30);
+}
+
+
+/* =====================================================
+   SECOND BIRTHDAY PAGE
+===================================================== */
+
+.second-birthday-text {
+
+    max-width: 650px;
+
+    margin:
+        10px auto;
+
+    color: #4a3040;
+
+    font-size: 17px;
+
+    line-height: 1.9;
+}
+
+.screen6 .small {
+
+    color: #814967;
+}
+
+
+/* =====================================================
+   GALLERY
+===================================================== */
+
+.gallery {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 20px;
+
+    max-width: 800px;
+
+    margin:
+        30px auto;
+}
+
+.photo {
+
+    height: 230px;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    position: relative;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff4fa3,
+            #702cff
+        );
+
+    box-shadow:
+        0 15px 40px
+        #00000055;
+
+    transition:
+        transform 0.4s ease;
+}
+
+.photo:hover {
+
+    transform:
+        translateY(-10px)
+        rotate(1deg);
+}
+
+.photo img {
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    display: block;
+
+    transition:
+        transform 0.5s ease;
+}
+
+.photo:hover img {
+
+    transform:
+        scale(1.08);
+}
+
+.photo span {
+
+    position: absolute;
+
+    bottom: 12px;
+    left: 12px;
+
+    background:
+        rgba(0,0,0,0.55);
+
+    padding:
+        6px 12px;
+
+    border-radius: 20px;
+
+    font-size: 13px;
+}
+
+
+/* =====================================================
+   GIFT
+===================================================== */
+
+.gift-wrapper {
+
+    margin:
+        50px auto 20px;
+
+    width: 150px;
+    height: 130px;
+
+    position: relative;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.3s ease;
+}
+
+.gift-wrapper:hover {
+
+    transform:
+        scale(1.05);
+}
+
+.gift-box {
+
+    position: absolute;
+
+    bottom: 0;
+
+    width: 150px;
+    height: 100px;
+
+    background: #ff3f9e;
+
+    border-radius: 10px;
+
+    box-shadow:
+        0 15px 30px
+        #ff3f9e55;
+}
+
+.gift-box::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 25px;
+    height: 100%;
+
+    background: #ffd166;
+
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+}
+
+.gift-box::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 100%;
+    height: 18px;
+
+    background: #ffd166;
+
+    top: 40px;
+}
+
+.gift-lid {
+
+    position: absolute;
+
+    top: 0;
+    left: -10px;
+
+    width: 170px;
+    height: 30px;
+
+    background: #ff70b9;
+
+    border-radius: 8px;
+
+    z-index: 2;
+
+    transition:
+        transform 0.7s
+        cubic-bezier(
+            0.22,
+            1,
+            0.36,
+            1
+        );
+}
+
+.gift-wrapper.open
+.gift-lid {
+
+    transform:
+        translateY(-70px)
+        rotate(-12deg);
+}
+
+.gift-message {
+
+    display: none;
+
+    margin:
+        20px auto;
+
+    max-width: 600px;
+
+    animation:
+        pop 0.7s ease;
+}
+
+.gift-message.show {
+
+    display: block;
+}
+
+@keyframes pop {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            scale(0.7);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            scale(1);
+    }
+}
+
+
+/* =====================================================
+   FLOATING HEARTS
+===================================================== */
+
+.heart {
+
+    position: fixed;
+
+    bottom: -40px;
+
+    font-size: 25px;
+
+    pointer-events: none;
+
+    z-index: 2;
+
+    animation:
+        floatHeart
+        linear
+        forwards;
+}
+
+@keyframes floatHeart {
+
+    from {
+
+        transform:
+            translateY(0)
+            rotate(0deg);
+
+        opacity: 1;
+    }
+
+    to {
+
+        transform:
+            translateY(-110vh)
+            rotate(360deg);
+
+        opacity: 0;
+    }
+}
+
+
+/* =====================================================
+   CONFETTI
+===================================================== */
+
+.confetti {
+
+    position: fixed;
+
+    top: -30px;
+
+    font-size: 20px;
+
+    pointer-events: none;
+
+    z-index: 100;
+
+    animation:
+        fall
+        linear
+        forwards;
+}
+
+@keyframes fall {
+
+    to {
+
+        transform:
+            translateY(110vh)
+            rotate(720deg);
+
+        opacity: 0;
+    }
+}
+
+
+/* =====================================================
+   DOTS
+===================================================== */
+
+.dots {
+
+    position: fixed;
+
+    right: 20px;
+    top: 50%;
+
+    transform:
+        translateY(-50%);
+
+    z-index: 50;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+}
+
+.dot {
+
+    width: 9px;
+    height: 9px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(255,255,255,0.35);
+
+    transition:
+        0.3s ease;
+}
+
+.dot.active {
+
+    background: white;
+
+    transform:
+        scale(1.6);
+
+    box-shadow:
+        0 0 10px white;
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media(max-width:700px) {
+
+    .screen {
+
+        padding:
+            70px 15px 30px;
+    }
+
+    .music-button {
+
+        top: 15px;
+        left: 15px;
+
+        width: 44px;
+        height: 44px;
+    }
+
+    .feeling-card,
+    .truth,
+    .letter {
+
+        padding:
+            25px 20px;
+    }
+
+    .feeling-card p,
+    .truth p {
+
+        font-size: 16px;
+    }
+
+    .gallery {
+
+        grid-template-columns:
+            1fr 1fr;
+
+        gap: 12px;
+    }
+
+    .photo {
+
+        height: 170px;
+    }
+
+    .scroll-top {
+
+        right: 15px;
+        bottom: 15px;
+
+        width: 42px;
+        height: 42px;
+    }
+
+    .dots {
+
+        right: 8px;
+    }
+
+
+    /* PAGE 6 MOBILE */
+
+    .screen6 {
+
+        padding-top:
+            75px;
+
+        padding-bottom:
+            50px;
+    }
+
+    .screen6 .content {
+
+        width: 100%;
+    }
+
+    .screen6 .second-birthday-text {
+
+        line-height:
+            1.75;
+
+        margin-bottom:
+            10px;
+    }
+
+}
+
+
+@media(max-width:450px) {
+
+    .gallery {
+
+        grid-template-columns:
+            1fr;
+    }
+
+    .photo {
+
+        height: 180px;
+    }
+
+    .btn {
+
+        padding:
+            13px 24px;
+
+        font-size: 15px;
+    }
+
+    .birthday-screen-text,
+    .second-birthday-text {
+
+        font-size: 16px;
+    }
+
+}
+/*In future may need to delete */
+
+/* =========================
+   PAGE 2 - WHITE TEXT + GLOW
+========================= */
+
+.screen2 {
+    color: white;
+}
+
+.screen2 .small,
+.screen2 .name,
+.screen2 p {
+    color: white;
+}
+
+/* Birthday heading */
+.screen2 .birthday-title {
+    background: none;
+    -webkit-background-clip: initial;
+    -webkit-text-fill-color: white;
+    color: white;
+
+    /* Keep the glowing effect */
+    animation: whiteBirthdayGlow 2s infinite alternate;
+}
+
+/* White glowing animation */
+@keyframes whiteBirthdayGlow {
+
+    from {
+        text-shadow:
+            0 0 5px rgba(255,255,255,0.5),
+            0 0 10px rgba(255,255,255,0.3);
+    }
+
+    to {
+        text-shadow:
+            0 0 10px rgba(255,255,255,0.8),
+            0 0 20px rgba(255,255,255,0.6),
+            0 0 35px rgba(255,255,255,0.4);
+    }
+
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     MUSIC
+===================================================== -->
+
+<audio
+    id="birthdayMusic"
+    loop>
+
+    <source
+        src="birthday-music.mp3"
+        type="audio/mpeg">
+
+</audio>
+
+
+<button
+    id="musicButton"
+    class="music-button"
+    onclick="toggleMusic()">
+
+    🎵
+
+</button>
+
+
+
+<!-- =====================================================
+     PAGE 1 — OPENING
+===================================================== -->
+
+<section class="screen screen1 active">
+
+    <div class="content">
+
+        <div class="opening-heart">
+            💌
+        </div>
+
+        <div class="small">
+            A LITTLE SOMETHING FROM MY HEART
+        </div>
+
+        <h1 class="welcome-title">
+
+            I Made Something
+            <br>
+            Just For You
+
+        </h1>
+
+        <p class="welcome-text">
+
+            It's not something very big...
+
+            <br><br>
+
+            Just a few words,
+            a few memories,
+            and a little piece of my heart
+            put together for your birthday. ✨
+
+        </p>
+
+        <button
+            class="btn"
+            onclick="startExperience()">
+
+            Open It 💗
+
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     PAGE 2 — FIRST BIRTHDAY WISH
+===================================================== -->
+
+<section class="screen screen2">
+
+    <div class="content">
+
+        <div class="small">
+            TODAY IS YOUR DAY ✨
+        </div>
+
+        <h1 class="birthday-title">
+            Happy Birthday Dear TANVI
+        </h1>
+
+        <!-- CHANGE HER NAME HERE -->
+
+        <div class="name">
+            💖💖💖
+        </div>
+
+
+        <div class="cake">
+
+            <div class="cake-top"></div>
+
+            <div class="cake-body"></div>
+
+            <div class="candle">
+
+                <div class="flame"></div>
+
+            </div>
+
+        </div>
+
+
+        <p class="birthday-screen-text">
+
+            Today is all about you. 🌸
+
+            <br><br>
+
+            I hope your day is filled with
+            beautiful smiles, warm moments,
+            laughter and little things
+            that make your heart happy.
+
+            <br><br>
+
+            You deserve a really beautiful day. ✨
+
+        </p>
+
+
+        <button
+            class="btn"
+            onclick="nextScreen()">
+
+            There's Something I Want To Say 💌
+
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     PAGE 3 — FEELINGS
+===================================================== -->
+
+<section class="screen screen3">
+
+    <div class="content">
+
+        <div class="small">
+            SOMETHING I'VE WANTED TO SAY
+        </div>
+
+        <h2>
+            Some Feelings Are Hard To Explain...
+        </h2>
+
+        <div class="feeling-card">
+
+            <p>
+
+                I don't know exactly when it happened...
+
+                <br><br>
+
+                But somewhere along the way,
+                you became someone genuinely
+                special to me. ❤️
+
+                <br><br>
+
+                Maybe I don't always know how to
+                put those feelings into the right words.
+
+                <br><br>
+
+                But there is one thing
+                I am sure about...
+
+                <br><br>
+
+                <span class="highlight">
+                    What I feel for you is genuine.
+                </span>
+
+            </p>
+
+        </div>
+
+        <button
+            class="btn"
+            onclick="nextScreen()">
+
+            There's Something More 💌
+
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     PAGE 4 — GENUINE FEELINGS
+===================================================== -->
+
+<section class="screen screen4">
+
+    <div class="content">
+
+        <div class="small">
+            JUST BECAUSE I WANT YOU TO KNOW
+        </div>
+
+        <h2>
+            I Don't Want To Convince You
+        </h2>
+
+        <div class="truth">
+
+            <p>
+
+                I don't want to put any pressure
+                on you or ask you to feel the same way.
+
+            </p>
+
+            <p>
+
+                I just want you to know that
+                I don't feel this way because
+                I expect something from you.
+
+            </p>
+
+            <p>
+
+                I admire your kindness,
+                the little things you do,
+                and the person you are.
+
+            </p>
+
+            <p>
+
+                Sometimes words can sound beautiful,
+                and I understand if you ever wonder
+                whether they are real.
+
+            </p>
+
+            <p>
+
+                So I don't want to prove anything
+                with big promises.
+
+                <br><br>
+
+                I'd rather let
+
+                <span class="highlight">
+                    time, consistency,
+                    and the way I treat you
+                </span>
+
+                speak for me.
+
+            </p>
+
+        </div>
+
+        <button
+            class="btn"
+            onclick="nextScreen()">
+
+            One Last Thing ❤️
+
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     PAGE 5 — LETTER
+===================================================== -->
+
+<section class="screen screen5">
+
+    <button
+        class="scroll-top"
+        onclick="scrollLetterToTop()">
+
+        ↑
+
+    </button>
+
+
+    <div class="content">
+
+        <div class="small">
+            A LITTLE LETTER FOR YOU
+        </div>
+
+        <h2>
+            From My Heart 💌
+        </h2>
+
+
+        <div class="letter">
+
+            <p id="letterText"></p>
+
+
+            <div
+                id="finalLine"
+                class="final-line">
+
+                From the heart. ❤️
+
+            </div>
+
+        </div>
+
+
+        <button
+            class="btn"
+            onclick="nextScreen()">
+
+            One More Birthday Wish 🎂
+
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     PAGE 6 — SECOND BIRTHDAY WISH
+===================================================== -->
+
+<section class="screen screen6">
+
+    <!-- SCROLL TO TOP -->
+
+    <button
+        class="scroll-top"
+        onclick="scrollBirthdayToTop()">
+
+        ↑
+
+    </button>
+
+
+    <div class="content">
+
+        <div class="small">
+            BEFORE YOU GO... ✨
+        </div>
+
+        <h1 class="birthday-title">
+            Happy B'day Again, Dear 🎂
+        </h1>
+
+        <!-- CHANGE HER NAME HERE -->
+
+        <div class="name">
+            💖💖💖
+        </div>
+
+
+        <div class="cake">
+
+            <div class="cake-top"></div>
+
+            <div class="cake-body"></div>
+
+            <div class="candle">
+
+                <div class="flame"></div>
+
+            </div>
+
+        </div>
+
+
+        <p class="second-birthday-text">
+
+            If I could wish just one thing
+            for you this year...
+
+            <br><br>
+
+            It would be that you always have
+            reasons to smile, people around you
+            who genuinely care about you,
+            and the courage to follow
+            whatever makes you happy. 🌸
+
+            <br><br>
+
+            May life be gentle with you.
+
+            <br><br>
+
+            May you find happiness in the
+            smallest moments.
+
+            <br><br>
+
+            And may this new year of your life
+            become one of your most beautiful ones. ✨
+
+            <br><br>
+
+            <strong>
+                Happy Birthday once again. ❤️
+            </strong>
+
+        </p>
+
+
+        <button
+            class="btn"
+            onclick="nextScreen()">
+
+            I Have A Little Surprise 🎁
+
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     PAGE 7 — MEMORIES & SURPRISE
+===================================================== -->
+
+<section class="screen screen7">
+
+    <div class="content">
+
+        <div class="small">
+            A FEW LITTLE THINGS ✨
+        </div>
+
+        <h2>
+            Memories & A Surprise
+        </h2>
+
+
+        <!-- PHOTOS -->
+
+        <div class="gallery">
+
+            <div class="photo">
+
+                <img
+                    src="images/photo1.jpeg"
+                    alt="Memory 1">
+
+                <span>
+                    ✨ Memories
+                </span>
+
+            </div>
+
+
+            <div class="photo">
+
+                <img
+                    src="images/photo2.jpeg"
+                    alt="Memory 2">
+
+                <span>
+                    💫 MEMORIES
+                </span>
+
+            </div>
+
+
+            <div class="photo">
+
+                <img
+                    src="images/photo3.jpeg"
+                    alt="Memory 3">
+
+                <span>
+                    💕 Gorgeous One
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- GIFT -->
+
+        <div
+            class="gift-wrapper"
+            id="gift"
+            onclick="openGift()">
+
+            <div class="gift-lid"></div>
+
+            <div class="gift-box"></div>
+
+        </div>
+
+
+        <p>
+            👆 Tap the gift
+        </p>
+
+
+        <div
+            class="gift-message"
+            id="giftMessage">
+
+            <h2>
+                ✨ Just For You ✨
+            </h2>
+
+            <p>
+
+                I hope this little page
+                made you smile.
+
+                <br><br>
+
+                And more than anything,
+                I hope this birthday becomes
+                one of those memories you
+                look back on with a smile. 💖
+
+            </p>
+
+            <button
+                class="btn"
+                onclick="celebrate()">
+
+                Celebrate 🎉
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     NAVIGATION DOTS
+===================================================== -->
+
+<div class="dots">
+
+    <div class="dot active"></div>
+
+    <div class="dot"></div>
+
+    <div class="dot"></div>
+
+    <div class="dot"></div>
+
+    <div class="dot"></div>
+
+    <div class="dot"></div>
+
+    <div class="dot"></div>
+
+</div>
+
+
+
+<script>
+
+
+/* =====================================================
+   SCREEN CONTROL
+===================================================== */
+
+let currentScreen = 0;
+
+
+const screens =
+    document.querySelectorAll(
+        ".screen"
+    );
+
+
+const dots =
+    document.querySelectorAll(
+        ".dot"
+    );
+
+
+function showScreen(index) {
+
+    if (index < 0) {
+
+        index = 0;
+
+    }
+
+
+    if (
+        index >= screens.length
+    ) {
+
+        index =
+            screens.length - 1;
+
+    }
+
+
+    screens.forEach(
+        screen => {
+
+            screen
+                .classList
+                .remove("active");
+
+        }
+    );
+
+
+    dots.forEach(
+        dot => {
+
+            dot
+                .classList
+                .remove("active");
+
+        }
+    );
+
+
+    screens[index]
+        .classList
+        .add("active");
+
+
+    dots[index]
+        .classList
+        .add("active");
+
+
+    currentScreen = index;
+
+
+    /*
+       Reset scroll position
+       whenever a new screen opens
+    */
+
+    screens[index]
+        .scrollTo({
+            top: 0,
+            behavior: "instant"
+        });
+
+
+    /*
+       Start the letter
+    */
+
+    if (
+        index === 4
+    ) {
+
+        startLetter();
+
+    }
+
+
+    /*
+       Start floating hearts
+       on final page
+    */
+
+    if (
+        index === 6
+    ) {
+
+        startHearts();
+
+    }
+
+}
+
+
+function nextScreen() {
+
+    showScreen(
+        currentScreen + 1
+    );
+
+}
+
+
+
+/* =====================================================
+   MUSIC
+===================================================== */
+
+const music =
+    document.getElementById(
+        "birthdayMusic"
+    );
+
+
+const musicButton =
+    document.getElementById(
+        "musicButton"
+    );
+
+
+let musicPlaying =
+    false;
+
+
+let fadeTimer = null;
+
+
+const MAX_VOLUME =
+    0.55;
+
+
+music.volume = 0;
+
+
+function fadeInMusic() {
+
+    clearInterval(
+        fadeTimer
+    );
+
+
+    music.volume = 0;
+
+
+    music.play()
+        .then(() => {
+
+            musicPlaying =
+                true;
+
+
+            musicButton.innerHTML =
+                "🔊";
+
+
+            musicButton
+                .classList
+                .add("playing");
+
+
+            let volume = 0;
+
+
+            fadeTimer =
+                setInterval(
+                    () => {
+
+                        volume +=
+                            0.02;
+
+
+                        if (
+                            volume >=
+                            MAX_VOLUME
+                        ) {
+
+                            volume =
+                                MAX_VOLUME;
+
+
+                            clearInterval(
+                                fadeTimer
+                            );
+
+                        }
+
+
+                        music.volume =
+                            volume;
+
+                    },
+                    80
+                );
+
+        })
+        .catch(
+            error => {
+
+                console.log(
+                    "Music could not start:",
+                    error
+                );
+
+            }
+        );
+
+}
+
+
+function fadeOutMusic() {
+
+    clearInterval(
+        fadeTimer
+    );
+
+
+    let volume =
+        music.volume;
+
+
+    fadeTimer =
+        setInterval(
+            () => {
+
+                volume -=
+                    0.03;
+
+
+                if (
+                    volume <= 0
+                ) {
+
+                    volume = 0;
+
+
+                    music.pause();
+
+
+                    clearInterval(
+                        fadeTimer
+                    );
+
+
+                    musicPlaying =
+                        false;
+
+
+                    musicButton.innerHTML =
+                        "🎵";
+
+
+                    musicButton
+                        .classList
+                        .remove(
+                            "playing"
+                        );
+
+                }
+
+
+                music.volume =
+                    volume;
+
+            },
+            60
+        );
+
+}
+
+
+function toggleMusic() {
+
+    if (
+        !musicPlaying
+    ) {
+
+        fadeInMusic();
+
+    }
+
+    else {
+
+        fadeOutMusic();
+
+    }
+
+}
+
+
+function startExperience() {
+
+    fadeInMusic();
+
+    nextScreen();
+
+}
+
+
+
+/* =====================================================
+   LETTER
+===================================================== */
+
+const letter = `Some people come into our lives and somehow make ordinary moments feel a little more special.
+
+You are one of those people.
+
+See, I've tried to text you so many times, but every time, one thought stopped me — that I shouldn't drag you into everything I've been suffering. I kept thinking that maybe it would be better to deal with it on my own. 
+
+Pehle mene yahan bahut kuch likha tha or shayad abhi bhi likha h...almost every page par. Every emotion was heightened, and I was trying to put everything I felt into words. But aaj mujhe realise hua ki jo bhi me feel krr raha hoon, shayad Bhagwaan yahi chahte honge...
+
+To be very honest, I've genuinely tried to move on and keep myself distracted. But honestly, kuch bhi mere liye kaam nhi kr raha. Shayad jab feelings genuinely deep ho jaati h, to unhe simply switch off kr dena itna easy nhi hota...
+
+That's why I'm still checking on you... hoping ki dheere-dheere sb normal ho jayega. But somehow, somewhere in the back of my mind, something is still not allowing to accept that.
+
+Mere paas bas feelings h — aur feelings aisi cheez h jo na properly prove ki ja sakti h, na explain. 
+
+I know that you're already talking to someone, and I really don't wanna interfere in your life or make you uncomfortable. I repsect that. 
+
+I tried to be the ethics-type person, but kya kru, ye dil phir bhi accept nhi kr paa raha, even after knowing all of this.
+
+What I feel for you has never felt like just a simple crush or passing attraction. Somewhere along the way, it became something deeper for me. And honestly, accepting that has been easier than constantly pretending that I don't feel it. 
+
+Kehne ko to bahut kuch h... probably more than I could ever put into words. 
+
+I don't know what the future holds. But I do know that what I feel for you isn't something temporary. I feel for you is genuine and it has meant a lot to me.
+
+Maybe all I ever had was hope. And maybe that's all I can have now too.
+
+I'm not saying all this expecting anything from you. I just wanted, for once, to be honest about what has been going on in my mind & heart. 
+
+You are someone I genuinely care about, and I think some people remain special in our hearts regardless of where life takes us.
+
+So today, I don't want to ask you for anything. I just want to wish you a very beautiful birthday.
+
+May you always have reasons to smile, and a life full of happiness, peace and beautiful memories.
+
+And if someday you ever wonder whether I meant all of this...
+
+Yes. I did and still I do.`;
+
+
+let letterStarted =
+    false;
+
+
+function startLetter() {
+
+    if (
+        letterStarted
+    ) {
+
+        return;
+
+    }
+
+
+    letterStarted =
+        true;
+
+
+    const element =
+        document.getElementById(
+            "letterText"
+        );
+
+
+    const finalLine =
+        document.getElementById(
+            "finalLine"
+        );
+
+
+    let index = 0;
+
+
+    function type() {
+
+        if (
+            index <
+            letter.length
+        ) {
+
+            const character =
+                letter[index];
+
+
+            if (
+                character ===
+                "\n"
+            ) {
+
+                element.innerHTML +=
+                    "<br>";
+
+            }
+
+            else {
+
+                element.innerHTML +=
+                    character;
+
+            }
+
+
+            index++;
+
+
+            /*
+               Slower typing speed
+            */
+
+            setTimeout(
+                type,
+                50
+            );
+
+        }
+
+        else {
+
+            setTimeout(
+                () => {
+
+                    finalLine
+                        .classList
+                        .add("show");
+
+                },
+                1000
+            );
+
+        }
+
+    }
+
+
+    type();
+
+}
+
+
+
+/* =====================================================
+   SCROLL TO TOP - PAGE 5
+===================================================== */
+
+function scrollLetterToTop() {
+
+    const letterScreen =
+        document.querySelector(
+            ".screen5"
+        );
+
+
+    letterScreen.scrollTo({
+
+        top: 0,
+
+        behavior:
+            "smooth"
+
+    });
+
+}
+
+
+
+/* =====================================================
+   SCROLL TO TOP - PAGE 6
+===================================================== */
+
+function scrollBirthdayToTop() {
+
+    const birthdayScreen =
+        document.querySelector(
+            ".screen6"
+        );
+
+
+    birthdayScreen.scrollTo({
+
+        top: 0,
+
+        behavior:
+            "smooth"
+
+    });
+
+}
+
+
+
+/* =====================================================
+   GIFT
+===================================================== */
+
+function openGift() {
+
+    const gift =
+        document.getElementById(
+            "gift"
+        );
+
+
+    const message =
+        document.getElementById(
+            "giftMessage"
+        );
+
+
+    gift
+        .classList
+        .toggle("open");
+
+
+    if (
+        gift
+            .classList
+            .contains("open")
+    ) {
+
+        message
+            .classList
+            .add("show");
+
+
+        createConfetti();
+
+    }
+
+    else {
+
+        message
+            .classList
+            .remove("show");
+
+    }
+
+}
+
+
+
+/* =====================================================
+   HEARTS
+===================================================== */
+
+let heartInterval =
+    null;
+
+
+function startHearts() {
+
+    if (
+        heartInterval
+    ) {
+
+        return;
+
+    }
+
+
+    heartInterval =
+        setInterval(
+            createHeart,
+            750
+        );
+
+}
+
+
+function createHeart() {
+
+    const heart =
+        document.createElement(
+            "div"
+        );
+
+
+    heart.className =
+        "heart";
+
+
+    const symbols = [
+
+        "💖",
+        "💕",
+        "💗",
+        "✨",
+        "🌸"
+
+    ];
+
+
+    heart.innerHTML =
+        symbols[
+            Math.floor(
+                Math.random() *
+                symbols.length
+            )
+        ];
+
+
+    heart.style.left =
+        Math.random() *
+        100 +
+        "vw";
+
+
+    heart.style.animationDuration =
+        (
+            Math.random() *
+            5 +
+            5
+        ) +
+        "s";
+
+
+    heart.style.fontSize =
+        (
+            Math.random() *
+            15 +
+            18
+        ) +
+        "px";
+
+
+    document.body
+        .appendChild(
+            heart
+        );
+
+
+    setTimeout(
+        () => {
+
+            heart.remove();
+
+        },
+        10000
+    );
+
+}
+
+
+
+/* =====================================================
+   CONFETTI
+===================================================== */
+
+function createConfetti() {
+
+    const symbols = [
+
+        "🎉",
+        "✨",
+        "💖",
+        "⭐",
+        "🎊",
+        "💕"
+
+    ];
+
+
+    for (
+        let i = 0;
+        i < 80;
+        i++
+    ) {
+
+        const piece =
+            document.createElement(
+                "div"
+            );
+
+
+        piece.className =
+            "confetti";
+
+
+        piece.innerHTML =
+            symbols[
+                Math.floor(
+                    Math.random() *
+                    symbols.length
+                )
+            ];
+
+
+        piece.style.left =
+            Math.random() *
+            100 +
+            "vw";
+
+
+        piece.style.animationDuration =
+            (
+                Math.random() *
+                3 +
+                2
+            ) +
+        "s";
+
+
+        piece.style.animationDelay =
+            Math.random() +
+            "s";
+
+
+        document.body
+            .appendChild(
+                piece
+            );
+
+
+        setTimeout(
+            () => {
+
+                piece.remove();
+
+            },
+            6000
+        );
+
+    }
+
+}
+
+
+
+/* =====================================================
+   CELEBRATION
+===================================================== */
+
+function celebrate() {
+
+    createConfetti();
+
+
+    for (
+        let i = 0;
+        i < 40;
+        i++
+    ) {
+
+        setTimeout(
+            createHeart,
+            i * 100
+        );
+
+    }
+
+}
+
+
+
+/* =====================================================
+   KEYBOARD NAVIGATION
+===================================================== */
+
+document.addEventListener(
+    "keydown",
+    function(event) {
+
+        if (
+            event.key ===
+            "ArrowRight"
+        ) {
+
+            nextScreen();
+
+        }
+
+
+        if (
+            event.key ===
+            "ArrowLeft"
+        ) {
+
+            if (
+                currentScreen > 0
+            ) {
+
+                showScreen(
+                    currentScreen - 1
+                );
+
+            }
+
+        }
+
+    }
+);
+
+
+
+/* =====================================================
+   MOBILE SWIPE
+===================================================== */
+
+let touchStartX = 0;
+
+let touchEndX = 0;
+
+
+document.addEventListener(
+    "touchstart",
+    function(event) {
+
+        touchStartX =
+            event
+                .changedTouches[0]
+                .screenX;
+
+    }
+);
+
+
+document.addEventListener(
+    "touchend",
+    function(event) {
+
+        touchEndX =
+            event
+                .changedTouches[0]
+                .screenX;
+
+
+        const difference =
+            touchStartX -
+            touchEndX;
+
+
+        if (
+            Math.abs(difference)
+            < 60
+        ) {
+
+            return;
+
+        }
+
+
+        if (
+            difference > 0
+        ) {
+
+            nextScreen();
+
+        }
+
+        else if (
+            currentScreen > 0
+        ) {
+
+            showScreen(
+                currentScreen - 1
+            );
+
+        }
+
+    }
+);
+
+</script>
+
+</body>
+
+</html>
